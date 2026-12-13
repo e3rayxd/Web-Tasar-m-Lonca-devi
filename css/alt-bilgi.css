@@ -1,0 +1,9 @@
+.alt-bilgi {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 24px;
+  background: var(--koyu);
+  border-top: 3px solid var(--vurgu);
+}

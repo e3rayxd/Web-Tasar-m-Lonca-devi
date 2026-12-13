@@ -1,0 +1,77 @@
+:root {
+  --ana: #0f2a1d;
+  --ikincil: #17382a;
+  --koyu: #08170f;
+  --yazi: #f5ecd6;
+  --vurgu: #d8914a;
+
+  --font-baslik: Georgia, "Times New Roman", serif;
+  --font-govde: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-govde);
+  font-size: 18px;
+  line-height: 1.6;
+  background: var(--ana);
+  color: var(--yazi);
+}
+
+h1, h2, h3, .logo {
+  margin: 0;
+  font-family: var(--font-baslik);
+}
+
+p { margin: 0; }
+a { color: inherit; }
+
+.atla-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--vurgu);
+  color: var(--koyu);
+  padding: 12px 20px;
+  font-weight: bold;
+  z-index: 100;
+}
+.atla-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--yazi);
+  outline-offset: 3px;
+}
+
+.sayfa {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.sayfa > footer { margin-top: auto; }
+
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px 32px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-decoration: none;
+  background: var(--vurgu);
+  color: var(--koyu);
+  border-radius: 8px;
+}
+.dugme:hover, .dugme:focus-visible {
+  background: #f0aa62;
+  outline: 3px solid var(--yazi);
+}
+
+@media (max-width: 600px) {
+  .dugme { width: 100%; }
+}

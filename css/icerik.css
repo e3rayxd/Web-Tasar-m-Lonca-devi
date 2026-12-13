@@ -1,0 +1,46 @@
+.icerik-alani {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+  gap: 24px;
+  padding: 24px;
+}
+.icerik { display: flex; flex-direction: column; gap: 20px; }
+.yan-sutun { display: flex; flex-direction: column; gap: 20px; }
+.icerik h2, .yan-kutu h2 { font-size: 1.6rem; line-height: 1.3; }
+.icerik p { max-width: 70ch; }
+.yan-kutu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  background: var(--ikincil);
+  border-radius: 8px;
+}
+
+.zaman {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.zaman li {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  border-top: 4px solid var(--vurgu);
+}
+.zaman .yil { font-size: 1.4rem; font-weight: bold; color: var(--vurgu); }
+
+@media (max-width: 600px) {
+  .zaman { flex-direction: column; }
+  .zaman li { flex: none; }
+}
+
+@media (max-width: 800px) {
+  .icerik-alani { grid-template-columns: 1fr; }
+}
