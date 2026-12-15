@@ -37,3 +37,28 @@
 | Figma Tasarımı (Kartlar Bölümü) | Canlı Web Sayfası (Kartlar Bölümü) |
 | :---: | :---: |
 | ![Figma Kartlar Tasarımı](figma-kartlar.png) | ![Canlı Site Kartlar Görünümü](site-kartlar.png) |
+
+---
+
+## 5. Hafta 12 — İstem Karşılaştırması ve Kod Denetim Raporu
+
+### 5.1. Kötü İstem vs. İyi İstem Karşılaştırması (Yeni Bölüm: Sipariş ve İletişim Formu)
+
+| Kriter / Başlık | Kötü İstem (Belirsiz) | İyi İstem (Kapsamlı ve Kurallı) |
+| :--- | :--- | :--- |
+| **Yazılan İstem (Prompt)** | *"Siteme bir iletişim formu yap."* | *"Kestane Şekerci Hüsnü Usta sitesi için `--ana` (`#0f2a1d`), `--ikincil` (`#17382a`), `--koyu` (`#08170f`), `--vurgu` (`#d8914a`) ve `--yazi` (`#f5ecd6`) CSS değişkenlerini kullanan bir Sipariş ve İletişim Formu oluştur. Müşteri 78 yaşında olduğu için tüm metinler en az `18px`, satır aralığı `1.6` olsun; her `<input>` için `<label>` bulunsun ve gönder düğmesi büyük (`min-height: 60px`) tasarlanıp odak (`:focus-visible`) halkası eklensin."* |
+| **Üretilen Sonuç Özeti** | Beyaz zeminli, küçük (`13px`) yazılı, `<label>` etiketi olmayan, sadece `placeholder` kullanan ve site temasıyla uyumsuz standart bir form üretti. | Site renk paletiyle uyumlu, büyük yazılı (`18px`), yüksek kontrastlı, erişilebilir ve mobil uyumlu bir sipariş formu üretti. |
+| **Denetim Puanı** | **30 / 100** | **85 / 100** *(Denetim sonrası düzeltmelerle 100/100)* |
+
+---
+
+### 5.2. İyi İstemin Ürettiği Kodda Bulunan Hatalar ve Düzeltmeler
+
+| # | Bulunan Hata / Eksiklik | Neden Hata? (Denetim Kriteri) | Yapılan Düzeltme |
+| :-: | :--- | :--- | :--- |
+| **1** | Form etiketlerinde (`<label>`) `for` özniteliği ile `<input>` `id` eşleşmesi eksikti. | Ekran okuyucular ve yaşlı kullanıcılar etikete tıkladığında kutuya odaklanamıyordu (Erişilebilirlik hatası). | Tüm `<label for="...">` ve `<input id="...">` öznitelikleri birebir eşlendi (`ad-soyad`, `telefon`, `kutu-secim`, `notunuz`). |
+| **2** | Gönder butonundaki metin rengi beyaz (`#ffffff`) ile bakır (`#d8914a`) zemin üzerinde düşük kontrast oluşturuyordu. | WCAG AA kontrast oranı ($4.5:1$) sağlanmadığı için yaşlı gözler yazıyı seçmekte zorlanıyordu. | Buton yazı rengi koyu zemin rengi olan `var(--koyu)` (`#08170f`) ve kalın (`bold`) yapıldı. |
+| **3** | Kutu seçimi (`<select>`) ve mesaj kutusunda (`<textarea>`) `line-height` varsayılan değerde (`1.2`) kalmıştı. | Müşteri dosyasındaki *"Yazı boyutu en az 18px, satır aralığı 1.6"* kuralına aykırıydı. | Tüm form elemanlarına `font-size: 18px; line-height: 1.6;` kuralı eklendi. |
+| **4** | Klavye ile gezinirken (`Tab` tuşu) odak çizgisi (`outline`) gizlenmişti. | Klavye erişilebilirliğini bozuyordu. | `:focus-visible` için belirgin `3px solid var(--vurgu)` odak çerçevesi tanımlandı. |
+| **5** | Buton yüksekliği varsayılan boyutta (`36px`) bırakılmıştı. | Müşterinin *"düğmeler kocaman olsun"* isteğine aykırıydı. | Mevcut `.dugme` sınıfı ile birleştirilerek `min-height: 60px` ve mobilde `width: 100%` yapıldı. |
+| **6** | Form gönderildiğinde sayfa yenileniyor ve kullanıcıya geri bildirim verilmiyordu. | Kullanıcının sipariş talebinin alındığını anlamasını engelliyordu. | Semantik doğrulama (`required`, `type="tel"`) ve erişilebilir durum mesajı (`role="status"`, `aria-live="polite"`) eklendi. |
