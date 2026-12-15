@@ -9,33 +9,32 @@
   <link rel="stylesheet" href="css/kahraman.css">
   <link rel="stylesheet" href="css/kartlar.css">
   <link rel="stylesheet" href="css/icerik.css">
+  <link rel="stylesheet" href="css/form.css">
   <link rel="stylesheet" href="css/alt-bilgi.css">
 </head>
 <body>
-  <body>
   <a class="atla-link" href="#hikaye">Ana içeriğe atla</a>
   <div class="sayfa">
-    
-  <div class="sayfa">
 
-    <!-- ===== 1) ÜST BANT (Tasarımcı 1) ===== -->
+    <!-- ===== 1) ÜST BANT ===== -->
     <header class="ust-bant">
       <div class="logo">Hüsnü Usta</div>
       <nav class="menu" aria-label="Ana menü">
         <a href="#hikaye">Hikâye</a>
         <a href="#kutular">Kutular</a>
-        <a href="#siparis">Sipariş</a>
+        <a href="#siparis-formu">Sipariş Formu</a>
+        <a href="#siparis">İletişim</a>
       </nav>
     </header>
 
-    <!-- ===== 2) KAHRAMAN (Tasarımcı 2) ===== -->
+    <!-- ===== 2) KAHRAMAN ===== -->
     <section class="kahraman">
       <h1>Kestane Şekerci Hüsnü Usta</h1>
       <p>Geleneksel kestane şekeri dükkânı</p>
       <a class="dugme" href="tel:+900000000000">Telefonla sipariş ver</a>
     </section>
 
-    <!-- ===== 3) KARTLAR (Tasarımcı 3) ===== -->
+    <!-- ===== 3) KARTLAR ===== -->
     <section class="kartlar" id="kutular" aria-label="Kutular ve fiyatlar">
       <article class="kart">
         <h2 class="gram">250 g kutu</h2>
@@ -51,7 +50,7 @@
       </article>
     </section>
 
-    <!-- ===== 4) İÇERİK + YAN SÜTUN (Kodcu) ===== -->
+    <!-- ===== 4) İÇERİK + YAN SÜTUN ===== -->
     <div class="icerik-alani">
       <main class="icerik" id="hikaye">
         <h2>Hikâye</h2>
@@ -80,12 +79,68 @@
       </aside>
     </div>
 
-    <!-- ===== 5) ALT BİLGİ (Tasarımcı 1) ===== -->
+    <!-- ===== 5) SİPARİŞ VE İLETİŞİM FORMU (Hafta 12 Denetlenmiş Yeni Bölüm) ===== -->
+    <section class="siparis-bolumu" id="siparis-formu" aria-labelledby="form-baslik">
+      <div class="form-kapsayici">
+        <h2 id="form-baslik">Sipariş ve İletişim Formu</h2>
+        <p>Kutu seçiminizi ve telefon numaranızı bırakın, Hüsnü Usta'nın ekibi sizi hemen arasın.</p>
+
+        <form class="siparis-formu" id="husnuForm" novalidate>
+          <div class="form-grup">
+            <label for="ad-soyad">Adınız ve Soyadınız</label>
+            <input type="text" id="ad-soyad" name="ad-soyad" placeholder="Örn: Ahmet Yılmaz" required autocomplete="name">
+          </div>
+
+          <div class="form-grup">
+            <label for="telefon">Telefon Numaranız</label>
+            <input type="tel" id="telefon" name="telefon" placeholder="Örn: 0532 000 00 00" required autocomplete="tel">
+          </div>
+
+          <div class="form-grup">
+            <label for="kutu-secim">İstediğiniz Kutu Boyutu</label>
+            <select id="kutu-secim" name="kutu-secim">
+              <option value="250g">250 g kutu — 320 TL</option>
+              <option value="500g" selected>500 g kutu — 610 TL</option>
+              <option value="1kg">1 kg kutu — 1.180 TL</option>
+            </select>
+          </div>
+
+          <div class="form-grup">
+            <label for="notunuz">Sipariş veya Hediye Notunuz</label>
+            <textarea id="notunuz" name="notunuz" rows="3" placeholder="Teslimat adresi veya hediye paketi notunuzu yazabilirsiniz..."></textarea>
+          </div>
+
+          <button type="submit" class="dugme form-dugme">Sipariş Talebi Gönder</button>
+          <p class="form-durum" id="formDurum" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== 6) ALT BİLGİ ===== -->
     <footer class="alt-bilgi">
       <p>Kestane Şekerci Hüsnü Usta · 1952'den beri</p>
       <p>Hüsnü Usta (78), dükkânın sahibi; torunu Elif siteyi yönetiyor.</p>
     </footer>
 
   </div>
+
+  <script>
+    document.getElementById('husnuForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const ad = document.getElementById('ad-soyad').value.trim();
+      const tel = document.getElementById('telefon').value.trim();
+      const durum = document.getElementById('formDurum');
+
+      if (!ad || !tel) {
+        durum.textContent = 'Lütfen adınızı ve telefon numaranızı eksiksiz yazın.';
+        durum.className = 'form-durum hata';
+        return;
+      }
+
+      durum.textContent = 'Teşekkürler ' + ad + '! Sipariş talebiniz alındı, en kısa sürede sizi arayacağız.';
+      durum.className = 'form-durum basari';
+      this.reset();
+    });
+  </script>
 </body>
 </html>
