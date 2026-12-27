@@ -87,6 +87,19 @@
   color: var(--vurgu);
 }
 
+.siparis-bolumu {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.form-kapsayici {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
 @media (max-width: 600px) {
   .form-dugme {
     width: 100%;
